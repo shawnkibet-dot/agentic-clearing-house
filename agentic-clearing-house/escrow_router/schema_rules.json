@@ -1,0 +1,9 @@
+{
+  "required_columns": [
+    "timestamp",
+    "location",
+    "temperature_c",
+    "humidity_pct"
+  ],
+  "expected_column_count": 4
+}
