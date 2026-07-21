@@ -1,0 +1,32 @@
+version: '3.8'
+services:
+  escrow_router:
+    build: ./escrow_router
+    container_name: escrow_router
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD-SHELL", "python -c 'import urllib.request; urllib.request.urlopen(\"http://localhost:8080/health\")'"]
+      interval: 2s
+      timeout: 3s
+      retries: 5
+
+  seller_agent:
+    build: ./seller_agent
+    container_name: seller_agent
+    ports:
+      - "8081:8081"
+    healthcheck:
+      test: ["CMD-SHELL", "python -c 'import urllib.request; urllib.request.urlopen(\"http://localhost:8081/health\")'"]
+      interval: 2s
+      timeout: 3s
+      retries: 5
+
+  buyer_agent:
+    build: ./buyer_agent
+    container_name: buyer_agent
+    depends_on:
+      escrow_router:
+        condition: service_healthy
+      seller_agent:
+        condition: service_healthy
